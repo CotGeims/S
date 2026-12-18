@@ -1,0 +1,11 @@
+{
+  "tooltip.taczkills.level": "Уровень: %s/%s",
+  "tooltip.taczkills.kills": "Убийств: %s",
+  "tooltip.taczkills.bonus": "Бонус к урону: +%s%%",
+  "tooltip.taczkills.evolves": "Эволюция при %s убийствах в: %s",
+  "hud.taczkills.level_next": "Ур. %s/%s - до след.: %s",
+  "hud.taczkills.level_max": "Ур. %s/%s - МАКС",
+  "hud.taczkills.evolve": "До эволюции: %s",
+  "message.taczkills.levelup": "Оружие достигло уровня %s!",
+  "message.taczkills.evolved": "Оружие эволюционировало: %s -> %s"
+}

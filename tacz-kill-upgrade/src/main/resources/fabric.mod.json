@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "taczkills",
+  "version": "${version}",
+  "name": "TaCZ Kill Upgrades",
+  "description": "Аддон для TaCZ (Fabric-порт): оружие растёт в уровне за убийства, получает бонус урона, показывает полосу уровня и может эволюционировать.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.taczkills.TaczKillUpgradeMod"],
+    "client": ["com.example.taczkills.TaczKillUpgradeClient"]
+  },
+  "mixins": ["taczkills.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
