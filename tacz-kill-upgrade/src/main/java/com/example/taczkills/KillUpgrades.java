@@ -39,15 +39,6 @@ public final class KillUpgrades {
         stack.getOrCreateSubNbt(PROGRESS_KEY).putInt("Kills", kills);
     }
 
-    public static KillUpgradeConfig.Evolution findEvolution(String gunId) {
-        for (KillUpgradeConfig.Evolution evo : KillUpgradeConfig.get().evolutions) {
-            if (evo.from != null && evo.to != null && !evo.to.isEmpty() && evo.from.equals(gunId)) {
-                return evo;
-            }
-        }
-        return null;
-    }
-
     /** Записывает в NBT всё, что нужно клиенту для полосы уровня (по настройкам сервера). */
     public static void sync(ItemStack stack) {
         Progress p = Progress.server(stack);
@@ -56,8 +47,6 @@ public final class KillUpgrades {
         tag.putInt("Level", p.level());
         tag.putInt("MaxLevel", p.maxLevel());
         tag.putInt("Step", p.step());
-        tag.putInt("ToEvolve", p.toEvolve());
-        tag.putString("EvolveTo", p.evolveTo());
     }
 
     public static double damageMultiplier(ItemStack stack) {
@@ -66,7 +55,7 @@ public final class KillUpgrades {
     }
 
     /** Снимок прогресса оружия. */
-    public record Progress(int kills, int level, int maxLevel, int step, int toEvolve, String evolveTo) {
+    public record Progress(int kills, int level, int maxLevel, int step) {
         public boolean isMax() {
             return level >= maxLevel;
         }
@@ -83,24 +72,17 @@ public final class KillUpgrades {
             return Math.min(1f, inLevel() / (float) step);
         }
 
-        /** Сколько убийств до эволюции, или -1 если эволюции нет. */
-        public int evolveRemaining() {
-            return toEvolve > 0 ? Math.max(0, toEvolve - kills) : -1;
-        }
-
-        private static Progress build(int kills, int step, int maxLevel, int toEvolve, String evolveTo) {
+        private static Progress build(int kills, int step, int maxLevel) {
             step = Math.max(1, step);
             maxLevel = Math.max(1, maxLevel);
             int level = Math.min(maxLevel, 1 + kills / step);
-            return new Progress(kills, level, maxLevel, step, toEvolve, evolveTo);
+            return new Progress(kills, level, maxLevel, step);
         }
 
         /** По настройкам этого экземпляра игры (сервер или одиночная игра). */
         public static Progress server(ItemStack stack) {
             KillUpgradeConfig cfg = KillUpgradeConfig.get();
-            KillUpgradeConfig.Evolution evo = findEvolution(getGunId(stack));
-            return build(getKills(stack), cfg.killsPerLevel, cfg.maxLevel,
-                    evo == null ? 0 : evo.kills, evo == null ? "" : evo.to);
+            return build(getKills(stack), cfg.killsPerLevel, cfg.maxLevel);
         }
 
         /** Для клиента: берёт значения, записанные сервером; до первого убийства считает по локальному конфигу. */
@@ -109,8 +91,7 @@ public final class KillUpgrades {
             if (tag == null || !tag.contains("Step")) {
                 return server(stack);
             }
-            return build(tag.getInt("Kills"), tag.getInt("Step"), tag.getInt("MaxLevel"),
-                    tag.getInt("ToEvolve"), tag.getString("EvolveTo"));
+            return build(tag.getInt("Kills"), tag.getInt("Step"), tag.getInt("MaxLevel"));
         }
     }
 

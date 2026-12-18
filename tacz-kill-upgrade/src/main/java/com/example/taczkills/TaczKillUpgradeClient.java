@@ -30,10 +30,6 @@ public class TaczKillUpgradeClient implements ClientModInitializer {
                 lines.add(Text.translatable("tooltip.taczkills.bonus", Math.round(bonus * 100))
                         .formatted(Formatting.GREEN));
             }
-            if (p.evolveRemaining() >= 0) {
-                lines.add(Text.translatable("tooltip.taczkills.evolves", p.toEvolve(), p.evolveTo())
-                        .formatted(Formatting.DARK_PURPLE));
-            }
         });
     }
 
@@ -53,12 +49,8 @@ public class TaczKillUpgradeClient implements ClientModInitializer {
         Text line = p.isMax()
                 ? Text.translatable("hud.taczkills.level_max", p.level(), p.maxLevel())
                 : Text.translatable("hud.taczkills.level_next", p.level(), p.maxLevel(), p.remaining());
-        Text evolveLine = p.evolveRemaining() >= 0
-                ? Text.translatable("hud.taczkills.evolve", p.evolveRemaining())
-                : null;
 
         int blockW = Math.max(BAR_WIDTH, tr.getWidth(line));
-        if (evolveLine != null) blockW = Math.max(blockW, tr.getWidth(evolveLine));
 
         int x;
         switch (cfg.hudAnchor) {
@@ -78,8 +70,5 @@ public class TaczKillUpgradeClient implements ClientModInitializer {
 
         int textY = y - 11;
         ctx.drawTextWithShadow(tr, line, x, textY, 0xFFFFFF);
-        if (evolveLine != null) {
-            ctx.drawTextWithShadow(tr, evolveLine, x, textY - 10, 0xFFAA00FF);
-        }
     }
 }

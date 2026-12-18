@@ -2,10 +2,7 @@
   "tooltip.taczkills.level": "Level: %s/%s",
   "tooltip.taczkills.kills": "Kills: %s",
   "tooltip.taczkills.bonus": "Damage bonus: +%s%%",
-  "tooltip.taczkills.evolves": "Evolves at %s kills into: %s",
   "hud.taczkills.level_next": "Lv %s/%s - next: %s",
   "hud.taczkills.level_max": "Lv %s/%s - MAX",
-  "hud.taczkills.evolve": "Evolution in: %s",
-  "message.taczkills.levelup": "Weapon reached level %s!",
-  "message.taczkills.evolved": "Weapon evolved: %s -> %s"
+  "message.taczkills.levelup": "Weapon reached level %s!"
 }

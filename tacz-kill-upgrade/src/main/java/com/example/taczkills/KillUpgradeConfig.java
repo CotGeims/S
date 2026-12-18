@@ -51,18 +51,6 @@ public final class KillUpgradeConfig {
     public int hudOffsetX = 0;
     public int hudOffsetY = 0;
 
-    /**
-     * Эволюция: когда оружие с GunId "from" набирает "kills" убийств,
-     * его GunId меняется на "to".
-     */
-    public List<Evolution> evolutions = new ArrayList<>();
-
-    public static class Evolution {
-        public String from;
-        public String to;
-        public int kills;
-    }
-
     public static KillUpgradeConfig get() {
         if (instance == null) {
             instance = load();
@@ -95,7 +83,6 @@ public final class KillUpgradeConfig {
     private void sanitize() {
         if (gunItemIds == null) gunItemIds = new ArrayList<>();
         if (upgradableGunIds == null) upgradableGunIds = new ArrayList<>();
-        if (evolutions == null) evolutions = new ArrayList<>();
         if (gunIdKey == null || gunIdKey.isEmpty()) gunIdKey = "GunId";
         if (hudAnchor == null) hudAnchor = "HOTBAR_RIGHT";
         if (killsPerLevel < 1) killsPerLevel = 1;
