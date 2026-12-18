@@ -1,0 +1,8 @@
+{
+  "tooltip.vpbkills.level": "Уровень: %s/%s",
+  "tooltip.vpbkills.kills": "Убийств: %s",
+  "tooltip.vpbkills.bonus": "Бонус к урону: +%s%%",
+  "tooltip.vpbkills.evolves": "Эволюция при %s убийствах в: %s",
+  "message.vpbkills.levelup": "%s достиг уровня %s!",
+  "message.vpbkills.evolved": "%s эволюционировал в %s!"
+}

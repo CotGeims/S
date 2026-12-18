@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "vpbkills",
+  "version": "${version}",
+  "name": "VPB Kill Upgrades",
+  "description": "Аддон для Vic's Point Blank: оружие растёт в уровне за убийства, даёт бонус к урону и может эволюционировать.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.vpbkills.VpbKillUpgradeMod"],
+    "client": ["com.example.vpbkills.VpbKillUpgradeClient"]
+  },
+  "mixins": ["vpbkills.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "tooltip.vpbkills.level": "Level: %s/%s",
+  "tooltip.vpbkills.kills": "Kills: %s",
+  "tooltip.vpbkills.bonus": "Damage bonus: +%s%%",
+  "tooltip.vpbkills.evolves": "Evolves at %s kills into: %s",
+  "message.vpbkills.levelup": "%s reached level %s!",
+  "message.vpbkills.evolved": "%s evolved into %s!"
+}
