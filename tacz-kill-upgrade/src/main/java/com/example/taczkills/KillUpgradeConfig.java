@@ -17,8 +17,11 @@ public final class KillUpgradeConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static KillUpgradeConfig instance;
 
-    /** id предметов-оружия TaCZ (все стволы это один предмет, отличаются NBT-тегом GunId). */
-    public List<String> gunItemIds = new ArrayList<>(List.of("tacz:modern_kinetic_weapon"));
+    /**
+     * Необязательное ограничение по id предмета. Пусто = подходит любой предмет с тегом GunId
+     * (в вашей сборке это tacz:modern_kinetic_gun).
+     */
+    public List<String> requiredItemIds = new ArrayList<>();
 
     /** Имя NBT-тега с id конкретного оружия. */
     public String gunIdKey = "GunId";
@@ -81,7 +84,7 @@ public final class KillUpgradeConfig {
     }
 
     private void sanitize() {
-        if (gunItemIds == null) gunItemIds = new ArrayList<>();
+        if (requiredItemIds == null) requiredItemIds = new ArrayList<>();
         if (upgradableGunIds == null) upgradableGunIds = new ArrayList<>();
         if (gunIdKey == null || gunIdKey.isEmpty()) gunIdKey = "GunId";
         if (hudAnchor == null) hudAnchor = "HOTBAR_RIGHT";

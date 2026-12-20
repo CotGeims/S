@@ -6,7 +6,7 @@
 Официальный TaCZ для 1.20.1 выходит на Forge. Этот аддон на Fabric, поэтому он рассчитан на неофициальный порт **TaCZ: Refabricated** (1.20.1). На официальном Forge-TaCZ он работать не будет.
 
 ## Как работает
-- Все стволы TaCZ это один предмет `tacz:modern_kinetic_weapon`, а конкретное оружие задаёт NBT-тег `GunId`. Аддон опирается только на них, без привязки к коду TaCZ.
+- Все стволы TaCZ это один предмет (в Fabric-порте `tacz:modern_kinetic_gun`), а конкретное оружие задаёт NBT-тег `GunId` (например `tacz:taurus943`). Аддон опирается только на этот тег, без привязки к коду TaCZ.
 - Убийство засчитывается, если игрок убил моба оружием в основной руке (по умолчанию только враждебных; Визер/Дракон = 25 убийств).
 - Прогресс хранится в NBT оружия (подтег `TaczKills`), поэтому привязан к конкретному стволу.
 - Каждые `killsPerLevel` убийств даёт +1 уровень (макс. `maxLevel`), каждый уровень добавляет `damageBonusPerLevel` к урону (по умолчанию +10%). Бонус применяется через Mixin в `LivingEntity.damage`.
@@ -16,7 +16,8 @@
 Создаётся при первом запуске.
 
 - `killsPerLevel`, `maxLevel`, `damageBonusPerLevel`, `hostileOnly`, `bossKillValue`.
-- `upgradableGunIds`: белый список id оружия, например `["tacz:glock_17"]` (пусто = любое).
+- `upgradableGunIds`: белый список id оружия, например `["tacz:taurus943"]` (пусто = любое).
+- `requiredItemIds`: необязательное ограничение по id предмета (пусто = любой предмет с тегом `GunId`).
 - Полоса: `showHud`, `hudAnchor` (`HOTBAR_RIGHT`, `BOTTOM_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_CENTER`), `hudOffsetX`, `hudOffsetY`.
 
 ## Не проверялось

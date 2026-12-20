@@ -13,15 +13,18 @@ import net.minecraft.util.Identifier;
 public final class KillUpgrades {
     public static final String PROGRESS_KEY = "TaczKills";
 
-    /** Оружие TaCZ: нужный предмет и непустой GunId (и, если задан, id из белого списка). */
+    /** Оружие TaCZ: предмет с непустым тегом GunId (и, если заданы, подходящий id предмета и оружия). */
     public static boolean isGun(ItemStack stack) {
         if (stack.isEmpty()) return false;
         KillUpgradeConfig cfg = KillUpgradeConfig.get();
-        Identifier id = Registries.ITEM.getId(stack.getItem());
-        if (!cfg.gunItemIds.contains(id.toString())) return false;
 
         String gunId = getGunId(stack);
         if (gunId.isEmpty()) return false;
+
+        if (!cfg.requiredItemIds.isEmpty()) {
+            Identifier id = Registries.ITEM.getId(stack.getItem());
+            if (!cfg.requiredItemIds.contains(id.toString())) return false;
+        }
         return cfg.upgradableGunIds.isEmpty() || cfg.upgradableGunIds.contains(gunId);
     }
 
