@@ -25,6 +25,10 @@ public class TaczKillUpgradeClient implements ClientModInitializer {
 
             lines.add(Text.translatable("tooltip.taczkills.level", p.level(), p.maxLevel()).formatted(Formatting.GOLD));
             lines.add(Text.translatable("tooltip.taczkills.kills", p.kills()).formatted(Formatting.GRAY));
+            int loot = KillUpgrades.lootingBonus(p.level());
+            if (loot > 0) {
+                lines.add(Text.translatable("tooltip.taczkills.loot", loot).formatted(Formatting.AQUA));
+            }
             if (p.level() > 1) {
                 double bonus = KillUpgradeConfig.get().damageBonusPerLevel * (p.level() - 1);
                 lines.add(Text.translatable("tooltip.taczkills.bonus", Math.round(bonus * 100))

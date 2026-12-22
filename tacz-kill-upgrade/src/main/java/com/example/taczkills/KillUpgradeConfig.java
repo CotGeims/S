@@ -38,6 +38,15 @@ public final class KillUpgradeConfig {
     /** Прибавка к урону за каждый уровень выше первого: 0.10 = +10%. */
     public double damageBonusPerLevel = 0.10;
 
+    /** С какого уровня оружие начинает давать бонус к добыче (как зачарование «Добыча»). */
+    public int lootStartLevel = 3;
+
+    /**
+     * На сколько уровней «Добычи» растёт бонус с каждым уровнем начиная с lootStartLevel.
+     * При значениях по умолчанию: уровень 3 = Добыча I, 4 = II, 5 = III. 0 = отключить добычу.
+     */
+    public int lootingPerLevel = 1;
+
     /** true: считаются только враждебные мобы. */
     public boolean hostileOnly = true;
 

@@ -2,6 +2,7 @@
   "tooltip.taczkills.level": "Уровень: %s/%s",
   "tooltip.taczkills.kills": "Убийств: %s",
   "tooltip.taczkills.bonus": "Бонус к урону: +%s%%",
+  "tooltip.taczkills.loot": "Бонус к добыче: Добыча +%s",
   "hud.taczkills.level_next": "Ур. %s/%s - до след.: %s",
   "hud.taczkills.level_max": "Ур. %s/%s - МАКС",
   "message.taczkills.levelup": "Оружие достигло уровня %s!"

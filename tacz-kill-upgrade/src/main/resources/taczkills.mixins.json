@@ -3,6 +3,7 @@
   "package": "com.example.taczkills.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "EnchantmentHelperMixin",
     "LivingEntityMixin"
   ],
   "injectors": {

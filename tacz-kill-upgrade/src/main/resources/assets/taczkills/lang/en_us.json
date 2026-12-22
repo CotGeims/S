@@ -2,6 +2,7 @@
   "tooltip.taczkills.level": "Level: %s/%s",
   "tooltip.taczkills.kills": "Kills: %s",
   "tooltip.taczkills.bonus": "Damage bonus: +%s%%",
+  "tooltip.taczkills.loot": "Loot bonus: Looting +%s",
   "hud.taczkills.level_next": "Lv %s/%s - next: %s",
   "hud.taczkills.level_max": "Lv %s/%s - MAX",
   "message.taczkills.levelup": "Weapon reached level %s!"

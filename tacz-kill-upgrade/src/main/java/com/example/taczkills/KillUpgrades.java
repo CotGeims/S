@@ -57,6 +57,13 @@ public final class KillUpgrades {
         return 1.0 + cfg.damageBonusPerLevel * (Progress.server(stack).level() - 1);
     }
 
+    /** Бонус к уровню зачарования «Добыча» для данного уровня оружия (0, если ещё не открыт). */
+    public static int lootingBonus(int level) {
+        KillUpgradeConfig cfg = KillUpgradeConfig.get();
+        if (cfg.lootingPerLevel <= 0 || level < cfg.lootStartLevel) return 0;
+        return (level - cfg.lootStartLevel + 1) * cfg.lootingPerLevel;
+    }
+
     /** Снимок прогресса оружия. */
     public record Progress(int kills, int level, int maxLevel, int step) {
         public boolean isMax() {
